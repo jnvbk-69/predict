@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PredictX - Demo Market</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #101114;
+    color: white;
+}
+
+header {
+    height: 68px;
+    background: #18191e;
+    border-bottom: 1px solid #292a30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #00d69b;
+}
+
+.demo {
+    color: #00d69b;
+    font-size: 11px;
+    border: 1px solid #00d69b;
+    padding: 5px 9px;
+    border-radius: 5px;
+    margin-left: 7px;
+}
+
+.balance {
+    background: #25272d;
+    padding: 11px 18px;
+    border-radius: 8px;
+    color: #00d69b;
+    font-weight: bold;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 25px auto;
+}
+
+.nav {
+    display: flex;
+    gap: 25px;
+    border-bottom: 1px solid #303137;
+    overflow-x: auto;
+    padding-bottom: 15px;
+}
+
+.nav button {
+    background: none;
+    color: #aaa;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.nav button.active {
+    color: #00d69b;
+    font-weight: bold;
+}
+
+.heading {
+    margin: 28px 0 18px;
+}
+
+.heading h2 {
+    font-size: 25px;
+}
+
+.heading p {
+    color: #999;
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+.search {
+    width: 100%;
+    background: #202127;
+    border: 1px solid #34353b;
+    color: white;
+    padding: 14px;
+    border-radius: 9px;
+    margin: 15px 0 22px;
+    outline: none;
+}
+
+.markets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.card {
+    background: #1b1c22;
+    border: 1px solid #303137;
+    padding: 19px;
+    border-radius: 12px;
+    transition: .2s;
+}
+
+.card:hover {
+    border-color: #00a879;
+    transform: translateY(-2px);
+}
+
+.category {
+    color: #00d69b;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.card h3 {
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 13px 0;
+}
+
+.details {
+    display: flex;
+    justify-content: space-between;
+    color: #92939a;
+    font-size: 12px;
+    margin-bottom: 17px;
+}
+
+.prices {
+    display: flex;
+    gap: 10px;
+}
+
+.prices button {
+    flex: 1;
+    padding: 13px 5px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.yes {
+    background: #123b32;
+    color: #00d69b;
+    border-color: #176d53 !important;
+}
+
+.no {
+    background: #382126;
+    color: #ff727d;
+    border-color: #71333c !important;
+}
+
+.prices button:hover {
+    filter: brightness(1.3);
+}
+
+.price {
+    display: block;
+    font-size: 12px;
+    margin-top: 5px;
+    opacity: .8;
+}
+
+.panel {
+    background: #1b1c22;
+    border: 1px solid #303137;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.panel h2 {
+    margin-bottom: 15px;
+}
+
+.trade {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid #303137;
+    font-size: 13px;
+}
+
+.trade:last-child {
+    border: none;
+}
+
+.trade small {
+    color: #999;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+    font-size: 12px;
+}
+
+.notice {
+    background: #252a29;
+    color: #00d69b;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin: 18px 0;
+}
+
+@media(max-width:700px) {
+    .markets {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 0 4%;
+    }
+
+    .container {
+        width: 92%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <span class="logo">PredictX</span>
+        <span class="demo">DEMO</span>
+    </div>
+    <div class="balance">
+        ₹ ∞
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="nav">
+        <button class="active" onclick="filter('All',this)">Discover</button>
+        <button onclick="filter('Sports',this)">Sports</button>
+        <button onclick="filter('Politics',this)">Politics</button>
+        <button onclick="filter('Entertainment',this)">Entertainment</button>
+        <button onclick="filter('Technology',this)">Technology</button>
+        <button onclick="showPortfolio()">Portfolio</button>
+    </div>
+
+    <div class="heading">
+        <h2>Explore Markets</h2>
+        <p>Predict events. Learn the market. Play with virtual credits.</p>
+    </div>
+
+    <div class="notice">
+        ✦ Unlimited virtual demo balance enabled. No real money involved.
+    </div>
+
+    <input class="search" id="search"
+    placeholder="🔍 Search markets..."
+    oninput="renderMarkets()">
+
+    <div class="markets" id="markets"></div>
+
+    <div class="panel" id="portfolio">
+        <h2>My Portfolio</h2>
+        <div id="positions">
+            <p style="color:#999;font-size:13px">
+                No demo predictions yet. Start exploring!
+            </p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Recent Activity</h2>
+        <div id="history">
+            <p style="color:#999;font-size:13px">
+                Your demo activity will appear here.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    PredictX © 2026 | Educational Prediction Market Simulator
+    <br><br>
+    All markets and prices are fictional. No real-money trading.
+</footer>
+
+<script>
+
+const marketData = [
+{
+ id:1, category:"Sports",
+ title:"Will India win its next international cricket match?",
+ yes:65, no:35
+},
+{
+ id:2, category:"Politics",
+ title:"Will voter turnout exceed 70% in the next election?",
+ yes:58, no:42
+},
+{
+ id:3, category:"Entertainment",
+ title:"Will the next major movie release cross ₹500 crore?",
+ yes:45, no:55
+},
+{
+ id:4, category:"Technology",
+ title:"Will AI become more widely used in education in 2027?",
+ yes:78, no:22
+},
+{
+ id:5, category:"Sports",
+ title:"Will India reach the final of its next major tournament?",
+ yes:72, no:28
+},
+{
+ id:6, category:"Technology",
+ title:"Will a new major smartphone launch before July 2027?",
+ yes:60, no:40
+},
+{
+ id:7, category:"Entertainment",
+ title:"Will an animated movie become a major box-office hit?",
+ yes:54, no:46
+},
+{
+ id:8, category:"Sports",
+ title:"Will a team win its next major championship?",
+ yes:48, no:52
+}
+];
+
+let currentCategory = "All";
+let positions = [];
+let history = [];
+
+function renderMarkets() {
+
+    const search = document.getElementById("search")
+        .value.toLowerCase();
+
+    const filtered = marketData.filter(m =>
+        (currentCategory === "All" ||
+        m.category === currentCategory) &&
+        m.title.toLowerCase().includes(search)
+    );
+
+    document.getElementById("markets").innerHTML =
+        filtered.map(m => `
+        <div class="card">
+
+            <span class="category">${m.category}</span>
+
+            <h3>${m.title}</h3>
+
+            <div class="details">
+                <span>◎ Demo Market</span>
+                <span>Virtual prediction</span>
+            </div>
+
+            <div class="prices">
+
+                <button class="yes"
+                onclick="trade(${m.id},'YES')">
+                    YES
+                    <span class="price">${m.yes}¢</span>
+                </button>
+
+                <button class="no"
+                onclick="trade(${m.id},'NO')">
+                    NO
+                    <span class="price">${m.no}¢</span>
+                </button>
+
+            </div>
+        </div>
+        `).join("");
+
+    if (!filtered.length) {
+        document.getElementById("markets").innerHTML =
+        "<p style='color:#999'>No markets found.</p>";
+    }
+}
+
+function filter(category, button) {
+
+    currentCategory = category;
+
+    document.querySelectorAll(".nav button")
+        .forEach(b => b.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderMarkets();
+}
+
+function trade(id, choice) {
+
+    const market = marketData.find(m => m.id === id);
+
+    const quantity = prompt(
+        "Enter demo units for your " + choice +
+        " prediction (1–10000):"
+    );
+
+    if (quantity === null) return;
+
+    const amount = Number(quantity);
+
+    if (!Number.isInteger(amount) ||
+        amount < 1 || amount > 10000) {
+        alert("Enter a valid amount between 1 and 10000.");
+        return;
+    }
+
+    const price = choice === "YES" ?
+        market.yes : market.no;
+
+    const position = {
+        title: market.title,
+        choice: choice,
+        amount: amount,
+        price: price,
+        id: Date.now()
+    };
+
+    positions.push(position);
+
+    history.unshift({
+        title: market.title,
+        choice: choice,
+        amount: amount
+    });
+
+    updatePortfolio();
+
+    alert("Demo prediction placed successfully!");
+}
+
+function updatePortfolio() {
+
+    const container = document.getElementById("positions");
+
+    if (!positions.length) {
+        container.innerHTML =
+        "<p style='color:#999'>No demo predictions yet.</p>";
+    } else {
+        container.innerHTML = positions.map(p => `
+            <div class="trade">
+                <div>
+                    <b>${p.choice}</b>
+                    <br>
+                    <small>${p.title}</small>
+                </div>
+                <div style="text-align:right">
+                    <b>${p.amount} units</b>
+                    <br>
+                    <small>Entry: ${p.price}¢</small>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    document.getElementById("history").innerHTML =
+        history.length ? history.map(h => `
+        <div class="trade">
+            <span>${h.choice} · ${h.title}</span>
+            <b>${h.amount} units</b>
+        </div>
+        `).join("") :
+        "<p style='color:#999'>No activity yet.</p>";
+}
+
+function showPortfolio() {
+    document.getElementById("portfolio")
+        .scrollIntoView({behavior:"smooth"});
+}
+
+renderMarkets();
+
+</script>
+
+</body>
+</html>
